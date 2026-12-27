@@ -1,0 +1,16 @@
+{
+  "arm": "witness",
+  "base_model": "models/Qwen2.5-Omni-7B",
+  "train_pairs": "datasets/text/train_pairs.jsonl",
+  "output_dir": "runs/quickstart",
+  "device": "cuda:0",
+  "seed": 42,
+  "epochs": 1,
+  "pairs_per_step": 4,
+  "micro_batch_pairs": 1,
+  "max_steps": 3,
+  "lr": 2e-05,
+  "margin": 2.0,
+  "within_weight": 0.5,
+  "lambda_disc": 1.0
+}

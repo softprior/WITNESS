@@ -1,0 +1,37 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "witness-torch"
+version = "0.1.0"
+description = "Evidence grounding with conditional answer learning and counterfactual margin pooling"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "LicenseRef-SoftPrior-1.0"
+license-files = ["LICENSE"]
+dependencies = ["torch>=2.7"]
+
+[project.optional-dependencies]
+text = ["transformers==5.9.0", "peft==0.19.1", "accelerate>=1.0,<2", "numpy>=1.26", "PyYAML>=6,<7", "safetensors>=0.4"]
+data = ["pyarrow>=17", "huggingface-hub>=1.5,<2"]
+av = ["qwen-omni-utils", "soundfile>=0.12", "Pillow>=10", "av>=14", "torchvision>=0.22"]
+dev = ["pytest>=8,<9", "ruff>=0.11", "build>=1,<2", "hatchling>=1.25", "numpy>=1.26", "PyYAML>=6,<7"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/witness"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "recipes", "packages", "data_tools", "assets", "configs", "tests", "README.md", "REPRODUCING.md", "LICENSE", "pyproject.toml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "packages/av_data/src", "."]
+addopts = "-ra -p no:cacheprovider"
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["F"]

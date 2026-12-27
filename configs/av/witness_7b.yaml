@@ -1,0 +1,12 @@
+arm: witness
+base_model: models/Qwen2.5-Omni-7B
+seed: 42
+epochs: 4
+families_per_step: 8
+globals_per_step: 2
+thinker_lr: 0.00002
+encoder_lr: 0.000005
+margin: 2.0
+lambda_disc: 1.0
+within_weight: 0.5
+decode_workers: 0

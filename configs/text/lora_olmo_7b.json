@@ -1,0 +1,17 @@
+{
+  "arm": "witness",
+  "base_model": "models/OLMo-2-1124-7B-Instruct",
+  "train_pairs": "datasets/text/train_pairs.jsonl",
+  "output_dir": "runs/text/lora_olmo_7b",
+  "device": "cuda:0",
+  "seed": 42,
+  "epochs": 2,
+  "pairs_per_step": 32,
+  "micro_batch_pairs": 4,
+  "max_steps": 200,
+  "lr": 2e-05,
+  "margin": 2.0,
+  "within_weight": 0.5,
+  "lambda_disc": 1.0,
+  "force": false
+}

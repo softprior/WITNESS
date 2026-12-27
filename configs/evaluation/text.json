@@ -1,0 +1,11 @@
+{
+  "label": "witness",
+  "suite_dir": "datasets/text",
+  "output_dir": "runs/eval/text",
+  "base_model": "models/Qwen2.5-Omni-7B",
+  "adapter_dir": "runs/text/lora_7b/global_step_200",
+  "eval_batch_size": 16,
+  "step0_batch_size": 1,
+  "max_new_tokens": 24,
+  "device": "cuda:0"
+}
