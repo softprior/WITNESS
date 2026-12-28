@@ -52,8 +52,21 @@ WITNESS minus SyncCE in AUROC points. Mean ± sample SD across three paired seed
 
 ## Quickstart
 
-Use Python 3.11 or newer. Install the `witness-torch` distribution from this
-checkout and import it as `witness`. Run recipes from the repository root.
+Use Python 3.11 or later and PyTorch 2.7 or later. For CUDA, install the
+[PyTorch build for your device](https://pytorch.org/get-started/locally/) first.
+
+### PyTorch library
+
+Install [`witness-torch`](https://pypi.org/project/witness-torch/) and import it as `witness`.
+
+```sh
+python -m pip install witness-torch
+python -c "import witness; print(witness.TwoPassWitnessStep)"
+```
+
+### Training recipes
+
+The recipes and data tools live in this repository. From the repository root, run
 
 ```sh
 python -m pip install -e .
